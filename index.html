@@ -460,10 +460,10 @@ async function saveAsset(key,file){
   const data=file.type.startsWith('image/')?await shrinkImage(file):await readDataURL(file);
   U[key]=data;applyBg();
   try{await Promise.race([DB.set(key,data),sleep(3000).then(()=>{throw 'timeout'})])}catch(e){toast('Dùng được trong phiên này nhưng chưa lưu được vào trình duyệt (hãy mở file bằng Chrome từ thư mục, không mở qua content://)')}
-}
+function applyBg(){const s=$('#stage');const src=U['img:bg']||'./img/bg.png';s.style.backgroundImage=`url("${src}")`}
 async function saveText(key,t){U[key]=t;try{await DB.set(key,t)}catch(e){}}
 async function delAsset(key){try{await DB.del(key)}catch(e){}delete U[key];applyBg()}
-function applyBg(){const s=$('#stage');s.style.backgroundImage=U['img:bg']?`url(${U['img:bg']})`:''}
+}
 async function persistAll(){let ok=false;try{ok=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false}catch(e){}toast(ok?'✔ Đã lưu vĩnh viễn trên thiết bị':'✔ Đã lưu (trình duyệt có thể xóa nếu thiếu dung lượng)')}
 
 /* ============ ÂM THANH ============ */
